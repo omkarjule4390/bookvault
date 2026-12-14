@@ -1,3 +1,11 @@
+if (typeof window.esc !== 'function') {
+  window.esc = function (s) {
+    return String(s ?? '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+}
+
 /* Designed book covers (SVG, 2:3) + home search helpers. Covers are generated from each book's category and title; no data is invented. */
 (function(){
 var T={
